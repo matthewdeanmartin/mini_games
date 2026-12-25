@@ -1,4 +1,5 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, HostListener } from '@angular/core';
+import { NgClass, NgIf } from '@angular/common';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, HostListener, ChangeDetectionStrategy } from '@angular/core';
 
 // --- Configuration ---
 const SCREEN_WIDTH = 1000;
@@ -235,7 +236,9 @@ class Player {
 // --- Angular Component ---
 @Component({
   selector: 'app-swimming-game',
+  imports: [NgClass, NgIf],
   templateUrl: './swimming-game.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./swimming-game.component.css']
 })
 export class SwimmingGameComponent implements AfterViewInit, OnDestroy {
