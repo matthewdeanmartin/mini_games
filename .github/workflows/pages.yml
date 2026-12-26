@@ -1,9 +1,5 @@
 # Builds the TypeScript games and deploys the whole docs/ site to GitHub Pages.
-#
-# NOTE: for this workflow to deploy, change the repo setting
-# Settings → Pages → "Build and deployment" → Source: "GitHub Actions".
-# Until then, Pages keeps serving straight from docs/ (built output is
-# committed there too, so both modes work).
+# Pages source is set to "GitHub Actions" in the repo settings.
 name: Deploy Pages
 
 on:
@@ -27,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: school_game/package-lock.json
       - name: Build school_game
